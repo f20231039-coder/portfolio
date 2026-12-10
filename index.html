@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aryan Agarwal · AI Engineer</title>
+  <meta name="description" content="Aryan Agarwal: AI engineer building search, RAG and LLM agents. BITS Pilani · GeM." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314161a'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2346c2a5'>aa</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav__inner wrap">
+      <a class="brand" href="#top" aria-label="Back to top"><span class="brand__mark">aa</span><span class="brand__name">aryan.ai</span></a>
+      <nav aria-label="Sections">
+        <ul class="nav__links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#more">More</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost btn--sm" data-link="resume" target="_blank" rel="noopener">Resume</a>
+        <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow" id="role"></p>
+      <h1 id="name"></h1>
+      <p class="hero__headline" id="headline"></p>
+      <p class="hero__intro" id="intro"></p>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="#projects">See the work <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--ghost" data-link="resume" target="_blank" rel="noopener">Download resume</a>
+        <span class="status" id="status"></span>
+      </div>
+      <ul class="highlights" id="highlights"></ul>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-h">
+      <header class="section__head">
+        <span class="section__num">01</span>
+        <h2 id="projects-h">Selected projects</h2>
+        <p>Each one with the pipeline it runs and the numbers it was judged on.</p>
+      </header>
+      <div class="projects" id="project-list"></div>
+    </section>
+
+    <section class="section wrap" id="more" aria-labelledby="more-h">
+      <header class="section__head">
+        <span class="section__num">02</span>
+        <h2 id="more-h">More builds</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filter builds"></div>
+      </header>
+      <div class="rows" id="more-list"></div>
+    </section>
+
+    <section class="section wrap about" id="about" aria-labelledby="about-h">
+      <header class="section__head">
+        <span class="section__num">03</span>
+        <h2 id="about-h">About</h2>
+      </header>
+      <div class="about__grid">
+        <div class="about__text" id="about-text"></div>
+        <aside class="skills" id="skills" aria-label="Skills"></aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="experience" aria-labelledby="exp-h">
+      <header class="section__head">
+        <span class="section__num">04</span>
+        <h2 id="exp-h">Experience</h2>
+      </header>
+      <ol class="timeline" id="timeline"></ol>
+      <div class="edu" id="edu"></div>
+    </section>
+
+    <section class="section wrap contact" id="contact" aria-labelledby="contact-h">
+      <div class="contact__card">
+        <span class="section__num">05</span>
+        <h2 id="contact-h">Let's build something that holds up.</h2>
+        <p>Working on search, RAG or agents and want someone who measures before shipping? I'd like to hear about it.</p>
+        <div class="contact__links" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span id="foot-name"></span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
