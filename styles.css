@@ -189,7 +189,7 @@ nav { margin-left: auto; }
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 26px; box-shadow: var(--shadow);
 }
-.row[hidden] { display: none; }
+.row[hidden], .chips[hidden] { display: none; }
 .row__tag { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-ink); background: var(--accent-soft); padding: 4px 9px; border-radius: 6px; }
 .row h3 { font-size: 22px; margin: 12px 0 8px; }
 .row p { color: var(--ink-2); font-size: 14.5px; }

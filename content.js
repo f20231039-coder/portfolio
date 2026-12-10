@@ -143,18 +143,6 @@ window.PORTFOLIO = {
       ],
       links: [],
     },
-    {
-      tag: "Payments",
-      title: "Shopify × Razorpay integration",
-      text:
-        "Integrated Razorpay into a live Shopify store with webhooks, and moved the store onto Shopify and Amazon Seller Central with unified inventory.",
-      stats: [
-        { v: "98%", l: "Payment success" },
-        { v: "+40%", l: "Sales in 7 weeks" },
-        { v: "−30%", l: "Manual orders" },
-      ],
-      links: [],
-    },
   ],
 
   about: [

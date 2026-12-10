@@ -68,6 +68,7 @@
 
   /* ---------- more builds + filter ---------- */
   const tags = ["All", ...new Set(P.more.map((m) => m.tag))];
+  if (tags.length < 3) $("#chips").hidden = true; // filters only make sense with 2+ categories
   $("#chips").innerHTML = tags
     .map((t, i) => `<button type="button" class="chip" aria-pressed="${i === 0}">${esc(t)}</button>`)
     .join("");
