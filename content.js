@@ -20,7 +20,7 @@ window.PORTFOLIO = {
 
   // Four headline numbers under the hero
   highlights: [
-    { value: "95%", label: "Top-1 accuracy", note: "GeM helpdesk search, on 37,228 query variants" },
+    { value: "97%", label: "Top-1 accuracy", note: "GeM helpdesk search, on 37,228 query variants" },
     { value: "81%", label: "CRM tickets solved in one step", note: "Real call-centre tickets at GeM" },
     { value: "2.4×", label: "nDCG@10 lift", note: "Hybrid search + LambdaRank, 0.188 → 0.458" },
     { value: "100%", label: "Correct tool calls", note: "Diabetes Risk Agent, 50-case hand-built eval" },
@@ -41,7 +41,7 @@ window.PORTFOLIO = {
         { t: "Calibrated decision", s: "1 answer or 3 choices", end: true },
       ],
       metrics: [
-        { v: "95%", l: "Top-1 on 37,228 variants" },
+        { v: "97%", l: "Top-1 on 37,228 variants" },
         { v: "81%", l: "Tickets solved in one step" },
         { v: "437", l: "Automated tests" },
       ],
@@ -171,7 +171,7 @@ window.PORTFOLIO = {
       points: [
         "Built the search and recommendation system behind GeM's helpdesk assistant, matching English and Hinglish questions to the right answer and related videos among 4,320 verified answers and 309 official documents.",
         "Combined IBM Granite embeddings in Qdrant with BM25 and re-ranked with a learning-to-rank model trained on 3,491 hand-labelled CRM tickets; calibrated confidence decides when to clarify.",
-        "Reached 95% top-1 accuracy on 37,228 query variants and resolved 81% of real CRM tickets in one step.",
+        "Reached 97% top-1 accuracy on 37,228 query variants and resolved 81% of real CRM tickets in one step.",
         "Built the FastAPI backend (follow-ups, document Q&A, Whisper voice input) and a review console with audit logs, reliable offline on CPU with 437 automated tests.",
       ],
       stack: ["Python", "Qdrant", "Qwen 9B", "FastAPI"],

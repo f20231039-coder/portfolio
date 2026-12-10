@@ -136,6 +136,16 @@
     localStorage.setItem("theme", root.dataset.theme);
   });
 
+  /* ---------- back to top ---------- */
+  document.querySelectorAll('a[href="#top"]').forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+      history.replaceState(null, "", location.pathname + location.search);
+    })
+  );
+
   /* ---------- nav state + reveal ---------- */
   const nav = $(".nav");
   const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 8);
