@@ -82,10 +82,10 @@ ul, ol { list-style: none; }
   box-shadow: 0 1px 0 var(--line);
 }
 .nav__inner { display: flex; align-items: center; gap: 24px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px var(--mono); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 17px var(--display); letter-spacing: -0.01em; }
 .brand__mark {
   width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px;
-  background: var(--ink); color: var(--accent); font-size: 13px; font-weight: 700;
+  background: var(--ink); color: var(--bg); font: 700 13px var(--mono);
 }
 nav { margin-left: auto; }
 .nav__links { display: flex; gap: 4px; }
