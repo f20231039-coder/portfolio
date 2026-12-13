@@ -10,7 +10,9 @@ A static site: no build step, no framework.
 
 ## Updating content
 
-- **New project**: copy one object in `projects` in `content.js`. `flow` is the pipeline strip (`hot: true` highlights a step in orange, `end: true` makes it the dark final box). Use 3 `metrics`.
+- **New project**: copy one object in `projects` in `content.js`. `flow` is the pipeline strip on the card (`hot: true` highlights a step in orange, `end: true` makes it the dark final box). Use 3 `metrics`.
+- **Case study page** (opens at `#/work/<slug>`): fill the project's `caseStudy`. `architecture.lanes` draws the clickable diagram (each node's `d` is what it does, optional `why` is why it matters; put nodes in `[ ]` to show them side by side), `trace` is the "Walk through a request" steps, `results` is the table (`bars: 3` draws bars in column 3), then `decisions` and `limits`.
+- **Search palette**: Ctrl+K (⌘K on Mac) or `/` opens it; case studies are added to it automatically.
 - **Smaller build**: add to `more`. A new `tag` automatically adds a filter chip.
 - **Hide the "Open to roles" pill**: set `status: ""`.
 

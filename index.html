@@ -4,7 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Aryan Agarwal · AI Engineer</title>
-  <meta name="description" content="Aryan Agarwal: AI engineer building search, RAG and LLM agents. BITS Pilani · GeM." />
+  <meta name="description" content="Aryan Agarwal: AI engineer building search, RAG and LLM agents. Case studies with architecture walkthroughs and evaluation results." />
+  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aryan Agarwal · AI Engineer" />
+  <meta property="og:description" content="Search, RAG and LLM agents, measured before they ship. Case studies with interactive architecture walkthroughs." />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314161a'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2346c2a5'>AA</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,6 +25,7 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="nav__inner wrap">
@@ -33,7 +40,11 @@
         </ul>
       </nav>
       <div class="nav__actions">
-        <a class="btn btn--ghost btn--sm" data-link="resume" target="_blank" rel="noopener">Resume</a>
+        <button class="kbd-btn" id="open-palette" type="button" aria-label="Search the site (Ctrl+K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span><kbd id="kbd-hint">Ctrl K</kbd>
+        </button>
+        <a class="btn btn--ghost btn--sm nav__resume" data-link="resume" target="_blank" rel="noopener">Resume</a>
         <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
         </button>
@@ -52,6 +63,7 @@
         <a class="btn btn--ghost" data-link="resume" target="_blank" rel="noopener">Download resume</a>
         <span class="status" id="status"></span>
       </div>
+      <a class="now" id="now" hidden></a>
       <ul class="highlights" id="highlights"></ul>
     </section>
 
@@ -59,7 +71,7 @@
       <header class="section__head">
         <span class="section__num">01</span>
         <h2 id="projects-h">Selected projects</h2>
-        <p>Each one with the pipeline it runs and the numbers it was judged on.</p>
+        <p>Open any project for its architecture, a step-by-step walkthrough, results and what went wrong.</p>
       </header>
       <div class="projects" id="project-list"></div>
     </section>
@@ -91,6 +103,7 @@
         <div class="about__text" id="about-text"></div>
         <aside class="skills" id="skills" aria-label="Skills"></aside>
       </div>
+      <ul class="principles" id="principles" aria-label="How I work"></ul>
     </section>
 
     <section class="section wrap contact" id="contact" aria-labelledby="contact-h">
@@ -103,10 +116,27 @@
     </section>
   </main>
 
+  <!-- Case study view: filled by app.js when the address is #/work/<slug> -->
+  <article class="case" id="case" hidden aria-live="polite"></article>
+
   <footer class="footer wrap">
     <span id="foot-name"></span>
     <a href="#top">Back to top ↑</a>
   </footer>
+
+  <dialog class="palette" id="palette" aria-label="Search the site">
+    <div class="palette__box">
+      <div class="palette__input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="palette-q" type="text" placeholder="Jump to a project, section or action…" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette__list" id="palette-list" role="listbox"></ul>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="content.js"></script>
   <script src="app.js"></script>
