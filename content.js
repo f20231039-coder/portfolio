@@ -162,7 +162,7 @@ window.PORTFOLIO = {
     /* ------------------------------------------------------- Promo Uplift */
     {
       slug: "promo-uplift",
-      title: "Who Needs the Nudge?",
+      title: "Promo Uplift Targeting",
       kicker: "Uplift modelling · A/B testing · Text-to-SQL agent",
       summary:
         "A randomized SMS experiment on 200,039 grocery customers, turned into a costed targeting decision. Uplift models find who the message actually changes, and a guarded Text-to-SQL agent lets anyone ask the results in plain English.",
