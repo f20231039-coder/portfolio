@@ -465,15 +465,15 @@
   /* image lightbox */
   const lightbox = document.createElement("dialog");
   lightbox.className = "lightbox";
-  lightbox.innerHTML = `<button type="button" class="lightbox__close" aria-label="Close">✕</button><img alt="" />`;
+  lightbox.innerHTML = `<button type="button" class="lightbox__close" aria-label="Close">✕</button>`;
   document.body.appendChild(lightbox);
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox || e.target.closest(".lightbox__close")) lightbox.close(); });
   document.addEventListener("click", (e) => {
     const z = e.target.closest("[data-zoom]");
     if (!z) return;
-    const img = lightbox.querySelector("img");
-    img.src = z.dataset.zoom;
+    const img = lightbox.querySelector("img") || lightbox.appendChild(document.createElement("img"));
     img.alt = z.dataset.alt || "";
+    img.src = z.dataset.zoom;
     lightbox.showModal();
   });
 
