@@ -533,3 +533,20 @@ body.is-case .nav__links a.is-active { background: none; color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) {
   .node, .hl--link, .row--link, .toast, .palette[open] .palette__box { transition: none; animation: none; }
 }
+
+/* ---------- v3: demo media, lightbox, multiple case links ---------- */
+.media__video { margin: 18px 0 0; }
+.media__video video { display: block; width: 100%; max-height: 72vh; border-radius: 18px; border: 1px solid var(--line); background: #0b0c0e; }
+figure { margin: 0; }
+.media figcaption { margin-top: 10px; font-size: 13.5px; color: var(--ink-3); }
+.media__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.media__zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.media__zoom img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.4s var(--ease); }
+.media__zoom:hover img { transform: scale(1.02); }
+.lightbox { padding: 0; border: 0; background: transparent; max-width: min(1200px, 94vw); max-height: 92vh; }
+.lightbox::backdrop { background: rgba(8, 9, 11, 0.8); }
+.lightbox img { display: block; max-width: 100%; max-height: 90vh; border-radius: 12px; background: #fff; }
+.lightbox__close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 15px; cursor: pointer; }
+.job__cases { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; }
+.job__cases .job__case { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .media__zoom img { transition: none; } }

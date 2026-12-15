@@ -122,7 +122,12 @@
           <h3>${esc(x.role)} <span>· ${esc(x.org)}</span></h3>
           <ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
           ${tags(x.stack)}
-          ${x.slug && bySlug[x.slug] ? `<a class="job__case" href="${caseHref(x.slug)}">Read the ${esc(bySlug[x.slug].title)} case study →</a>` : ""}
+          ${(() => {
+            const ids = (x.slugs || (x.slug ? [x.slug] : [])).filter((id) => bySlug[id]);
+            return ids.length
+              ? `<div class="job__cases">${ids.map((id) => `<a class="job__case" href="${caseHref(id)}">${esc(bySlug[id].title)} case study →</a>`).join("")}</div>`
+              : "";
+          })()}
         </div>
       </li>`
     )
@@ -242,6 +247,35 @@
     </section>`;
   }
 
+  function mediaBlock(m) {
+    if (!m || (!m.video && !(m.images && m.images.length))) return "";
+    const v = m.video
+      ? `<figure class="media__video">
+          <video controls preload="metadata" playsinline${m.video.poster ? ` poster="${esc(m.video.poster)}"` : ""}>
+            <source src="${esc(m.video.src)}" type="${esc(m.video.type || "video/mp4")}" />
+            <a href="${esc(m.video.src)}">Download the demo video</a>
+          </video>
+          ${m.video.caption ? `<figcaption>${esc(m.video.caption)}</figcaption>` : ""}
+        </figure>`
+      : "";
+    const imgs = (m.images || [])
+      .map(
+        (im) => `<figure class="media__img">
+          <button type="button" class="media__zoom" data-zoom="${esc(im.src)}" data-alt="${esc(im.alt)}" aria-label="Enlarge: ${esc(im.alt)}">
+            <img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" />
+          </button>
+          ${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ""}
+        </figure>`
+      )
+      .join("");
+    return `<section class="case__sec media" aria-labelledby="media-h">
+      <span class="case__label">Demo</span>
+      <h2 id="media-h">See it running</h2>
+      ${v}
+      ${imgs ? `<div class="media__grid">${imgs}</div>` : ""}
+    </section>`;
+  }
+
   function renderCase(item) {
     const c = item.caseStudy;
     const idx = caseItems.indexOf(item);
@@ -273,6 +307,8 @@
       <ul class="case__metrics">${c.metrics
         .map((m) => `<li><span class="hl__v">${esc(m.v)}</span><span class="hl__l">${esc(m.l)}</span><span class="hl__n">${esc(m.note)}</span></li>`)
         .join("")}</ul>
+
+      ${mediaBlock(c.media)}
 
       ${diagram(c.architecture)}
 
@@ -426,6 +462,21 @@
     hint();
   }
 
+  /* image lightbox */
+  const lightbox = document.createElement("dialog");
+  lightbox.className = "lightbox";
+  lightbox.innerHTML = `<button type="button" class="lightbox__close" aria-label="Close">✕</button><img alt="" />`;
+  document.body.appendChild(lightbox);
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox || e.target.closest(".lightbox__close")) lightbox.close(); });
+  document.addEventListener("click", (e) => {
+    const z = e.target.closest("[data-zoom]");
+    if (!z) return;
+    const img = lightbox.querySelector("img");
+    img.src = z.dataset.zoom;
+    img.alt = z.dataset.alt || "";
+    lightbox.showModal();
+  });
+
   /* =================================================================
      ROUTER  (#/work/<slug> opens a case study; anything else is home)
      ================================================================= */
@@ -449,6 +500,7 @@
   }
 
   function closeCase() {
+    $$("video", caseEl).forEach((v) => v.pause());
     caseOpen = false;
     caseEl.hidden = true;
     caseEl.innerHTML = "";
