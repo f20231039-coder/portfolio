@@ -15,7 +15,7 @@ window.PORTFOLIO = {
   status: "Open to AI engineering roles", // set to "" to hide the pill
   headline: "Retrieval systems and LLM agents, measured before they ship.",
   intro:
-    "Pre-final year at BITS Pilani and AI Engineer at GeM, where I built the search and recommendation engine behind the helpdesk assistant that call-centre agents use for English and Hinglish questions. I care about the evaluation as much as the model.",
+    "Pre-final year at BITS Pilani. As an AI Engineer intern at GeM I built the search and recommendation engine behind the helpdesk assistant that call-centre agents use for English and Hinglish questions. I care about the evaluation as much as the model.",
   now: null, // e.g. { label: "Currently building", text: "…", slug: "…" }
 
   links: {
@@ -774,8 +774,8 @@ window.PORTFOLIO = {
       links: [],
       caseStudy: {
         status: "In production",
-        role: "AI Engineer, sole developer of the search and ranking engine",
-        timeline: "Aug 2026 – Present",
+        role: "AI Engineer intern, sole developer of the search and ranking engine",
+        timeline: "Aug – Dec 2026",
         problem:
           "GeM's call-centre agents had a helpdesk tool (QBuddy) with a fixed suggestion list. Hinglish questions got no useful answer, synonyms weren't understood, no documents or videos were shown, and resolution was slow enough that agents avoided the tool. Different agents gave different answers to the same caller question.",
         goal:
@@ -873,10 +873,10 @@ window.PORTFOLIO = {
   ],
 
   about: [
-    "I'm a pre-final year student at BITS Pilani, Hyderabad Campus, and an AI Engineer at GeM (Government e-Marketplace). Most of my work is about matching a messy question to the right answer: hybrid retrieval, re-ranking, and knowing when the system should ask instead of guess.",
+    "I'm a pre-final year student at BITS Pilani, Hyderabad Campus, and was an AI Engineer intern at GeM (Government e-Marketplace) from August to December 2026. Most of my work is about matching a messy question to the right answer: hybrid retrieval, re-ranking, and knowing when the system should ask instead of guess.",
     "I build conversational LLM agents with prompting, tool calling and structured outputs, and I treat evaluation as part of the build: hand-labelled test sets, held-out splits, confidence intervals and no-regression rules before anything is promoted.",
   ],
-  aboutFacts: ["BITS Pilani · 2023 – 2027", "AI Engineer @ GeM", "English + Hinglish NLP"],
+  aboutFacts: ["BITS Pilani · 2023 – 2027", "AI Engineer Intern @ GeM", "English + Hinglish NLP"],
 
   // How I work: shown as principles in the About section
   principles: [
@@ -887,9 +887,9 @@ window.PORTFOLIO = {
 
   experience: [
     {
-      role: "AI Engineer",
+      role: "AI Engineer Intern",
       org: "GeM (Government e-Marketplace)",
-      when: "Aug 2026 – Present",
+      when: "Aug – Dec 2026",
       points: [
         "Built the search and recommendation system behind GeM's helpdesk assistant, matching English and Hinglish questions to the right answer and related videos among 4,320 verified answers and 309 official documents.",
         "Combined IBM Granite embeddings in Qdrant with BM25 and re-ranked with a learning-to-rank model trained on 3,491 hand-labelled CRM tickets; calibrated confidence decides when to clarify.",
