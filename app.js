@@ -11,7 +11,7 @@
     (links || []).map((l) => `<a href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join("");
 
   // Everything that has a case study, in display order (used for prev/next and the palette)
-  const caseItems = [...P.projects, ...P.more].filter((x) => x.slug && x.caseStudy);
+  const caseItems = [...P.projects, ...P.more, ...(P.caseOnly || [])].filter((x) => x.slug && x.caseStudy);
   const bySlug = Object.fromEntries(caseItems.map((x) => [x.slug, x]));
   const caseHref = (slug) => `#/work/${slug}`;
 
@@ -86,11 +86,11 @@
         <div class="row__body">
           <span class="row__tag">${esc(m.tag)}</span>
           <h3>${open ? `<a class="stretch" href="${caseHref(m.slug)}">${esc(m.title)}</a>` : esc(m.title)}</h3>
-          <p>${esc(m.text)}</p>
+          <p>${esc(m.text || m.summary)}</p>
           ${open ? `<span class="row__cta">Explore architecture <span aria-hidden="true">→</span></span>` : ""}
           <div class="project__links">${linkList(m.links)}</div>
         </div>
-        <dl class="row__stats">${m.stats.map((s) => `<div><dd>${esc(s.v)}</dd><dt>${esc(s.l)}</dt></div>`).join("")}</dl>
+        <dl class="row__stats">${(m.stats || m.metrics || []).map((s) => `<div><dd>${esc(s.v)}</dd><dt>${esc(s.l)}</dt></div>`).join("")}</dl>
       </article>`;
     })
     .join("");
