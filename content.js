@@ -776,6 +776,17 @@ window.PORTFOLIO = {
         status: "Handed over · pilot with real agents still to come",
         role: "AI Engineer intern, sole developer of the search and ranking engine",
         timeline: "Aug – Dec 2026",
+        media: {
+          video: { src: "https://github.com/f20231039-coder/portfolio/releases/download/askgem-demo/askgem-demo.webm", type: "video/webm", poster: "assets/media/askgem/poster.jpg", caption: "2:54 captioned walkthrough, recorded with a demo account: a direct answer, sending it to a ticket, Hinglish with five choices, a word note, an off-topic refusal, \"Ask about this\" on one policy, then Curate's dashboard, audit-log check and library update." },
+          images: [
+            { src: "assets/media/askgem/03-send.png", alt: "Send to the customer dialog with the answer text ready to edit, an optional ticket number and a Copy and record button", caption: "Send: edit the answer, add the ticket number, then copy it into the CRM ticket." },
+            { src: "assets/media/askgem/04-choices.png", alt: "AskGeM replying to 'bidder cancel kaise kare' in Hinglish with five likely answers and a 'None of these' option", caption: "Not sure? Five choices, asked in the agent's own Hinglish." },
+            { src: "assets/media/askgem/05-word-note.png", alt: "AskGeM answering a question about commission with a note that GeM charges transaction fees, not commission, followed by five choices", caption: "A word note comes first when the caller uses a term GeM doesn't use." },
+            { src: "assets/media/askgem/06-ask-about-this.png", alt: "AskGeM refusing an off-topic question, then answering from one policy with a quoted passage from page 6 and a View policy link", caption: "Off-topic questions are refused; \"Ask about this\" quotes one document with its page." },
+            { src: "assets/media/askgem/07-dashboard.png", alt: "Curate dashboard showing answer rate, work waiting, and a Fix these first list of unanswered questions with Assign buttons", caption: "Curate's dashboard: answer rate, work waiting, and what to fix first." },
+            { src: "assets/media/askgem/10-audit.png", alt: "Curate audit log filtered to a demo account, with a banner saying all 241 rows check out", caption: "The hash-chained audit log, re-verified with one click." },
+          ],
+        },
         problem:
           "GeM's call-centre agents had a helpdesk tool (QBuddy) with a fixed suggestion list. Hinglish questions got no useful answer, synonyms weren't understood, no documents or videos were shown, and resolution was slow enough that agents avoided the tool. Different agents gave different answers to the same caller question.",
         goal:
