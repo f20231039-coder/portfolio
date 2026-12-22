@@ -27,7 +27,7 @@ window.PORTFOLIO = {
 
   // Four headline numbers under the hero. `slug` makes the tile open that case study.
   highlights: [
-    { value: "97%", label: "Top-1 accuracy", note: "GeM helpdesk search, on 37,228 query variants", slug: "askgem" },
+    { value: "95.0%", label: "Right answer first", note: "GeM helpdesk search, on 37,228 generated question wordings", slug: "askgem" },
     { value: "62.5% → 0%", label: "Answers from outdated docs", note: "OpsPilot, version-aware RAG vs naive RAG", slug: "opspilot" },
     { value: "+₽42.6k", label: "Profit per 100k customers", note: "Promo Uplift Targeting, top 35% by uplift", slug: "promo-uplift" },
     { value: "−37%", label: "Empty-shelf hours", note: "Phantom Demand, at 2% lower total cost", slug: "phantom-demand" },
@@ -766,7 +766,7 @@ window.PORTFOLIO = {
         { t: "Calibrated decision", s: "1 answer or choices", end: true },
       ],
       metrics: [
-        { v: "97%", l: "Top-1 on 37,228 variants" },
+        { v: "95.0%", l: "Top-1 on 37,228 wordings" },
         { v: "91.4%", l: "One step on real tickets" },
         { v: "78.3%", l: "On never-used tickets" },
       ],
@@ -781,7 +781,7 @@ window.PORTFOLIO = {
         goal:
           "One checked answer for every agent, found from the agent's own words, with the source and a help video, fast enough to use while on a call, and with no risk of the system making something up.",
         metrics: [
-          { v: "97%", l: "Right answer first", note: "on all 37,228 question wordings" },
+          { v: "95.0%", l: "Right answer first", note: "on all 37,228 generated question wordings" },
           { v: "91.4%", l: "One step on real tickets", note: "883 CRM tickets, replayed often · 95% CI 89.6–93.1" },
           { v: "78.3%", l: "On never-used tickets", note: "442 sealed tickets, scored once · the honest number" },
           { v: "2.3%", l: "Wrong when answering alone", note: "down from 7.8% · target ≤ 5%" },
@@ -846,7 +846,7 @@ window.PORTFOLIO = {
             ["Sealed tickets, scored once", "442", "One step", "78.3%"],
             ["June tickets, never trained on", "432", "One step", "86.3%"],
             ["Typed business questions", "580", "One step", "92.4%"],
-            ["All question wordings", "37,228", "Right answer first", "97%"],
+            ["Generated question wordings", "37,228", "Right answer first", "95.0%"],
           ],
           highlight: 2,
         },
