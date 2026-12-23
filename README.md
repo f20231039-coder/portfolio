@@ -28,3 +28,4 @@ Then open http://localhost:5173. Opening `index.html` directly also works in mos
 
 1. Push this folder to a GitHub repo.
 2. On vercel.com, choose **Add New → Project**, import the repo, set Framework Preset to **Other**, and deploy. No build command is needed.
+- **Demo video**: set `media.video` in a case study, with `length` (like "1:45"). The "Watch demo" buttons on the cards, case study, experience section and search appear on their own.

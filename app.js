@@ -14,6 +14,16 @@
   const caseItems = [...P.projects, ...P.more, ...(P.caseOnly || [])].filter((x) => x.slug && x.caseStudy);
   const bySlug = Object.fromEntries(caseItems.map((x) => [x.slug, x]));
   const caseHref = (slug) => `#/work/${slug}`;
+  const demoHref = (slug) => `#/work/${slug}/demo`; // opens the case study at its video
+
+  // "Watch demo" link, shown wherever a project with a video appears
+  const demoOf = (item) => item?.caseStudy?.media?.video;
+  const PLAY = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1l-7-4.4a.6.6 0 0 0-.9.5Z"/></svg>`;
+  const demoLink = (item, text = "Watch demo", cls = "") => {
+    const v = demoOf(item);
+    if (!v) return "";
+    return `<a class="demo ${cls}" href="${demoHref(item.slug)}" aria-label="${esc(text)}${text.includes(item.title) ? "" : `: ${esc(item.title)}`}${v.length ? `, ${esc(v.length)}` : ""}">${PLAY}<span>${esc(text)}</span>${v.length ? `<small>${esc(v.length)}</small>` : ""}</a>`;
+  };
 
   /* =================================================================
      HOME
@@ -26,6 +36,7 @@
   if (P.status) $("#status").innerHTML = `<i></i>${esc(P.status)}`;
   else $("#status").remove();
   $$('[data-link="resume"]').forEach((a) => (a.href = P.links.resume));
+  $("#hero-demo").outerHTML = demoLink(P.projects.find(demoOf), "Watch a demo", "demo--lg");
 
   if (P.now && P.now.text) {
     const now = $("#now");
@@ -68,7 +79,10 @@
           ${tags(p.stack)}
           <div class="project__links">${linkList(p.links)}</div>
         </div>
-        <span class="project__cta">Explore architecture <span aria-hidden="true">→</span></span>
+        <div class="project__actions">
+          <span class="project__cta">Explore architecture <span aria-hidden="true">→</span></span>
+          ${demoLink(p)}
+        </div>
       </article>`
     )
     .join("");
@@ -87,7 +101,7 @@
           <span class="row__tag">${esc(m.tag)}</span>
           <h3>${open ? `<a class="stretch" href="${caseHref(m.slug)}">${esc(m.title)}</a>` : esc(m.title)}</h3>
           <p>${esc(m.text || m.summary)}</p>
-          ${open ? `<span class="row__cta">Explore architecture <span aria-hidden="true">→</span></span>` : ""}
+          ${open ? `<div class="row__actions"><span class="row__cta">Explore architecture <span aria-hidden="true">→</span></span>${demoLink(m)}</div>` : ""}
           <div class="project__links">${linkList(m.links)}</div>
         </div>
         <dl class="row__stats">${(m.stats || m.metrics || []).map((s) => `<div><dd>${esc(s.v)}</dd><dt>${esc(s.l)}</dt></div>`).join("")}</dl>
@@ -125,7 +139,7 @@
           ${(() => {
             const ids = (x.slugs || (x.slug ? [x.slug] : [])).filter((id) => bySlug[id]);
             return ids.length
-              ? `<div class="job__cases">${ids.map((id) => `<a class="job__case" href="${caseHref(id)}">${esc(bySlug[id].title)} case study →</a>`).join("")}</div>`
+              ? `<div class="job__cases">${ids.map((id) => `<a class="job__case" href="${caseHref(id)}">${esc(bySlug[id].title)} case study →</a>${demoLink(bySlug[id], `${bySlug[id].title} demo`)}`).join("")}</div>`
               : "";
           })()}
         </div>
@@ -268,7 +282,7 @@
         </figure>`
       )
       .join("");
-    return `<section class="case__sec media" aria-labelledby="media-h">
+    return `<section class="case__sec media" id="demo" aria-labelledby="media-h">
       <span class="case__label">Demo</span>
       <h2 id="media-h">See it running</h2>
       ${v}
@@ -292,6 +306,7 @@
         <span class="case__status">${esc(c.status)}</span>
         <h1 id="case-title" tabindex="-1">${esc(item.title)}</h1>
         <p class="case__lede">${esc(item.summary || item.text)}</p>
+        ${demoLink(item, "Watch demo", "demo--lg case__demo")}
         <dl class="case__meta">
           <div><dt>Role</dt><dd>${esc(c.role)}</dd></div>
           <div><dt>Timeline</dt><dd>${esc(c.timeline)}</dd></div>
@@ -483,11 +498,13 @@
   const home = $("#main");
   const caseEl = $("#case");
   let caseOpen = false;
+  let caseSlug = null;
   let homeScroll = 0;
 
   function openCase(item) {
     if (!caseOpen) homeScroll = scrollY;
     caseOpen = true;
+    caseSlug = item.slug;
     renderCase(item);
     home.hidden = true;
     caseEl.hidden = false;
@@ -497,6 +514,16 @@
     $("#case-title").focus({ preventScroll: true });
     revealAll(caseEl);
     setActiveNav(null);
+  }
+
+  function showDemo() {
+    const v = $("#demo video", caseEl);
+    if (!v) return;
+    const top = $("#demo", caseEl).getBoundingClientRect().top + scrollY - 76;
+    scrollTo({ top, behavior: "instant" });
+    v.focus({ preventScroll: true });
+    // plays after a click on the site; a shared link opened cold just waits at the video
+    if (navigator.userActivation?.hasBeenActive && !reduceMotion()) v.play().catch(() => {});
   }
 
   function closeCase() {
@@ -511,10 +538,14 @@
 
   function route() {
     const h = location.hash;
-    const m = h.match(/^#\/work\/([\w-]+)/);
+    const m = h.match(/^#\/work\/([\w-]+)(\/demo)?/);
     if (m) {
       const item = bySlug[m[1]];
-      if (item) return openCase(item);
+      if (item) {
+        if (!(m[2] && caseOpen && caseSlug === item.slug)) openCase(item);
+        if (m[2]) showDemo();
+        return;
+      }
       location.replace("#projects");
       return;
     }
@@ -529,6 +560,10 @@
     }
   }
   addEventListener("hashchange", route);
+  document.addEventListener("click", (e) => {
+    const d = e.target.closest("a.demo");
+    if (d && d.getAttribute("href") === location.hash) { e.preventDefault(); showDemo(); } // already at this address
+  });
 
   /* back to top (in a case study, the brand goes home) */
   $$('a[href="#top"]').forEach((a) =>
@@ -555,6 +590,7 @@
   const go = (hash) => () => (location.hash = hash);
   const commands = [
     ...caseItems.map((x) => ({ group: "Case studies", label: x.title, hint: x.kicker || x.tag, run: go(caseHref(x.slug)), keys: (x.stack || []).join(" ") })),
+    ...caseItems.filter(demoOf).map((x) => ({ group: "Demo videos", label: `${x.title} demo`, hint: `▶ ${demoOf(x).length || "Video"}`, run: go(demoHref(x.slug)), keys: "watch video play" })),
     ...[
       ["Projects", "projects"],
       ["Experience", "experience"],

@@ -64,7 +64,7 @@ window.PORTFOLIO = {
         role: "Solo project",
         timeline: "2026",
         media: {
-          video: { src: "https://opspilot-three-zeta.vercel.app/opspilot-demo.mp4", type: "video/mp4", poster: "assets/media/opspilot/poster.jpg", caption: "Two-minute captioned tour from real runs: the agents solve a live ticket, a second person approves the GitHub issue, an attack is blocked, the MCP servers answer by version, and the test results. Waiting time is sped up where marked." },
+          video: { src: "https://opspilot-three-zeta.vercel.app/opspilot-demo.mp4", length: "2:01", type: "video/mp4", poster: "assets/media/opspilot/poster.jpg", caption: "Two-minute captioned tour from real runs: the agents solve a live ticket, a second person approves the GitHub issue, an attack is blocked, the MCP servers answer by version, and the test results. Waiting time is sped up where marked." },
         },
         problem:
           "A ticket like “Checkout fails after we upgraded Pydantic. What changed, how many errors did we log, and can someone open an issue?” needs three jobs: reading the right documentation, querying company data, and taking an action. One chatbot doing all three may quote docs for the wrong version, and should never change anything on its own.",
@@ -201,7 +201,7 @@ window.PORTFOLIO = {
         role: "Solo project",
         timeline: "2026",
         media: {
-          video: { src: "https://github.com/f20231039-coder/promo-uplift-targeting/releases/download/v1.0/demo.webm", type: "video/webm", caption: "69-second walkthrough: the headline result, asking the agent a question, a request for customer IDs that the guardrails keep safe, the profit curve and the four customer types." },
+          video: { src: "https://github.com/f20231039-coder/promo-uplift-targeting/releases/download/v1.0/demo.webm", length: "1:09", type: "video/webm", caption: "69-second walkthrough: the headline result, asking the agent a question, a request for customer IDs that the guardrails keep safe, the profit curve and the four customer types." },
           images: [
             { src: "assets/media/promo-uplift/01-hero.png", alt: "Story page: +3.32 pp lift, +₽42.6k for the top 35%, and the Ask the data panel answering how many customers fall in each type", caption: "The story page, with the live “Ask the data” agent." },
             { src: "assets/media/promo-uplift/02-ask.png", alt: "The agent answering which age band had the highest lift, with the SQL it wrote, above the profit curve", caption: "An answer, its result table and the SQL the agent wrote." },
@@ -333,7 +333,7 @@ window.PORTFOLIO = {
         role: "Solo project",
         timeline: "2026",
         media: {
-          video: { src: "https://github.com/f20231039-coder/phantom-demand/releases/download/v1.0/phantom-demand-demo.webm", type: "video/webm", caption: "1:45 captioned walkthrough: the example day, the scale of the problem, the recovery check, the forecast and the policy simulator." },
+          video: { src: "https://github.com/f20231039-coder/phantom-demand/releases/download/v1.0/phantom-demand-demo.webm", length: "1:45", type: "video/webm", caption: "1:45 captioned walkthrough: the example day, the scale of the problem, the recovery check, the forecast and the policy simulator." },
           images: [
             { src: "assets/media/phantom-demand/stockout_by_hour.png", alt: "Bar chart: share of store-products out of stock climbs from about 6% at 06:00 to 41% at 21:00", caption: "Stockouts climb through the day and peak in the evening rush." },
             { src: "assets/media/phantom-demand/tradeoff_curve.png", alt: "Line chart: at equal waste, the forecast on recovered demand leaves fewer empty-shelf hours than the forecast on raw sales", caption: "For the same waste, recovered demand leaves fewer empty shelves." },
@@ -457,7 +457,7 @@ window.PORTFOLIO = {
         role: "Solo project",
         timeline: "Mar 2026 · upgraded Nov 2026",
         media: {
-          video: { src: "assets/media/patient-similarity-search/demo.mp4", caption: "73-second walkthrough: a plain-language search, a patient overview with risk and its reasons, the most similar patients and why, and a side-by-side comparison." },
+          video: { src: "assets/media/patient-similarity-search/demo.mp4", length: "1:13", caption: "73-second walkthrough: a plain-language search, a patient overview with risk and its reasons, the most similar patients and why, and a side-by-side comparison." },
         },
         problem:
           "A doctor looks at one patient and asks: who else looks like this person, and what happened to them? That's a ranking problem, not classification: order 2,275 patients so the top 10 really share this patient's medical situation.",
@@ -658,7 +658,7 @@ window.PORTFOLIO = {
         role: "Solo project",
         timeline: "Oct 2025 · upgraded Nov 2026",
         media: {
-          video: { src: "assets/media/diabetes-risk-agent/demo.mp4", caption: "45-second demo: BMI worked out from height and weight, a “what if”, both models compared, and a Hinglish chat." },
+          video: { src: "assets/media/diabetes-risk-agent/demo.mp4", length: "0:45", caption: "45-second demo: BMI worked out from height and weight, a “what if”, both models compared, and a Hinglish chat." },
         },
         problem:
           "It began as a college assignment: two ML models behind a form with four number boxes. People don't think in form fields; they say “meri age 45 hai, fasting sugar 160 aayi”. But an LLM on its own is unreliable at medical predictions and can make numbers up.",
@@ -793,7 +793,7 @@ window.PORTFOLIO = {
         role: "AI Engineer intern, sole developer of the search and ranking engine",
         timeline: "Aug – Dec 2026",
         media: {
-          video: { src: "https://github.com/f20231039-coder/portfolio/releases/download/askgem-demo/askgem-demo.webm", type: "video/webm", poster: "assets/media/askgem/poster.jpg", caption: "2:54 captioned walkthrough, recorded with a demo account: a direct answer, sending it to a ticket, Hinglish with five choices, a word note, an off-topic refusal, \"Ask about this\" on one policy, then Curate's dashboard, audit-log check and library update." },
+          video: { src: "https://github.com/f20231039-coder/portfolio/releases/download/askgem-demo/askgem-demo.webm", length: "2:54", type: "video/webm", poster: "assets/media/askgem/poster.jpg", caption: "2:54 captioned walkthrough, recorded with a demo account: a direct answer, sending it to a ticket, Hinglish with five choices, a word note, an off-topic refusal, \"Ask about this\" on one policy, then Curate's dashboard, audit-log check and library update." },
           images: [
             { src: "assets/media/askgem/03-send.png", alt: "Send to the customer dialog with the answer text ready to edit, an optional ticket number and a Copy and record button", caption: "Send: edit the answer, add the ticket number, then copy it into the CRM ticket." },
             { src: "assets/media/askgem/04-choices.png", alt: "AskGeM replying to 'bidder cancel kaise kare' in Hinglish with five likely answers and a 'None of these' option", caption: "Not sure? Five choices, asked in the agent's own Hinglish." },
